@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Пульс — AI-агентство: сайты, автоматизация, AI-агенты, CRM, дизайн и цифровая инфраструктура для бизнеса." />
+    <title>Пульс — AI-агентство цифровой трансформации бизнеса</title>
+    <style>
+      :root {
+        --paper: #F5F2EF;
+        --ink: #111111;
+        --violet: #A990F8;
+        --acid: #DFFF00;
+        --night: #101010;
+        --line: rgba(17, 17, 17, .18);
+        --sans: Arial, Helvetica, sans-serif;
+        --display: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+      a { color: inherit; text-decoration: none; }
+      :focus-visible { outline: 3px solid var(--acid); outline-offset: 4px; }
+      .skip-link { position: fixed; top: -4rem; left: 1rem; z-index: 30; background: var(--acid); padding: .8rem; font-weight: 800; }
+      .skip-link:focus { top: 1rem; }
+
+      .header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0 32px 0 60px; height: 54px; }
+      .brand { display: block; font-size: 13px; font-weight: 900; letter-spacing: -.06em; line-height: .88; white-space: nowrap; }
+      .brand-mark { display: inline-block; margin-right: 6px; font-size: 25px; line-height: 0; transform: rotate(-17deg); }
+      .header nav { display: flex; gap: 20px; margin-left: auto; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+      .header nav a { transition: color .2s ease; }
+      .header nav a:hover { color: #7257D6; }
+      .header-cta { margin-left: 14px; padding: 9px 16px; background: var(--night); color: #fff; font-size: 12px; font-weight: 900; text-transform: uppercase; white-space: nowrap; transition: background .2s ease; }
+      .header-cta:hover { background: #7257D6; }
+      .header-cta span { margin-left: 7px; color: var(--acid); font-size: 14px; }
+
+      main { overflow: hidden; }
+      .panel { position: relative; border-bottom: 1px solid var(--line); }
+      .eyebrow { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: .04em; }
+      .eyebrow i { display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--violet); }
+      h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.045em; line-height: .84; text-transform: uppercase; }
+      h1 { max-width: 13ch; font-size: clamp(4.6rem, 8.4vw, 9.8rem); line-height: .82; }
+      h1 em, h2 em { color: var(--violet); font-style: normal; }
+      h1 em { font-size: .88em; }
+      h2 { font-size: clamp(3.2rem, 5vw, 5.7rem); }
+      .intro { max-width: 560px; margin: 30px 0 0; font-size: 25px; line-height: 1.45; color: #333; }
+      .circle-link { display: inline-flex; align-items: center; gap: 14px; margin-top: 32px; font-size: 14px; font-weight: 900; text-transform: uppercase; }
+      .circle-link span { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: 20px; transition: transform .25s ease, background .25s ease; }
+      .circle-link:hover span { background: #7257D6; transform: rotate(45deg); }
+      .text-link { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 900; text-transform: uppercase; }
+      .text-link span { font-size: 21px; }
+
+      .hero { position: relative; display: grid; height: calc(100vh - 54px); min-height: 640px; max-height: 840px; grid-template-columns: 57% 43%; grid-template-rows: 1fr auto; padding: 40px 40px 28px 68px; }
+      .hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+      .hero-image-stage { position: relative; z-index: 1; width: 100%; height: 100%; margin: 0; transform: translate(-140px, 30px) scale(1.7); }
+      .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: float 6s ease-in-out infinite alternate; filter: drop-shadow(12px 24px 36px rgba(17, 17, 17, .14)); }
+      @keyframes float { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-12px) rotate(1.5deg); } }
+
+      /* Yellow Badge */
+      .hero-badge { position: absolute; top: 42px; right: 52px; z-index: 4; width: 70px; height: 70px; border-radius: 50%; background: var(--acid); color: var(--ink); display: grid; place-items: center; animation: rotateBadge 22s linear infinite; }
+      .hero-badge-star { position: absolute; font-size: 18px; font-weight: 900; line-height: 1; z-index: 2; pointer-events: none; }
+      .hero-badge svg { width: 100%; height: 100%; fill: currentColor; }
+      @keyframes rotateBadge { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+      .stats { z-index: 3; display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: clamp(32px, 7vw, 110px); margin: 0; padding-top: 26px; border-top: 1px solid var(--line); }
+      .stats-group { display: flex; gap: clamp(32px, 7vw, 110px); margin: 0; }
+      .stats-group div { display: grid; gap: 3px; }
+      .stats-group dt { font-size: 30px; font-weight: 400; }
+      .stats-group dd { margin: 0; font-size: 12px; font-weight: 800; text-transform: uppercase; color: #555; }
+      .showreel { display: inline-flex; align-items: center; gap: 12px; }
+      .showreel-btn { display: grid; width: 40px; height: 40px; flex-shrink: 0; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; transition: background .25s ease; }
+      .showreel:hover .showreel-btn { background: #7257D6; }
+      .showreel-label b { display: block; font-size: 13px; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
+      .showreel-label em { font-style: normal; font-size: 12px; color: #666; }
+      .stats-dots { font-size: 17px; font-weight: 900; letter-spacing: 3px; color: #A5A5A5; }
+
+      .services-block { padding: 46px 68px 50px; }
+      .services-left { display: block; }
+      .services-left h2 { margin-top: 18px; margin-bottom: 40px; }
+      .service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; row-gap: 30px; margin: 0; padding: 0; list-style: none; }
+      .service-list li { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 14px; row-gap: 5px; }
+      .service-list li::before { content: '✦'; grid-row: 1 / 3; font-size: 17px; line-height: 1.1; }
+      .service-list li:nth-child(2)::before { content: '◎'; }
+      .service-list li:nth-child(3)::before { content: '▤'; }
+      .service-list li:nth-child(4)::before { content: '⧉'; }
+      .service-list li:nth-child(5)::before { content: '✎'; }
+      .service-list li:nth-child(6)::before { content: '◍'; }
+      .service-list b { grid-column: 2; font-size: 17px; text-transform: uppercase; }
+      .service-list span { grid-column: 2; color: #494949; font-size: 15px; line-height: 1.45; }
+      .services-left .text-link { margin-top: 34px; }
+
+      .projects { display: grid; gap: 30px; grid-template-columns: 30% 1fr; padding: 44px 40px 44px 68px; background: var(--violet); }
+      .project-intro h2 { margin: 20px 0; font-size: clamp(2.6rem, 3.6vw, 4rem); }
+      .project-intro p:last-child { max-width: 260px; font-size: 14px; line-height: 1.5; }
+      .project-grid { display: grid; align-self: stretch; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .project-card { position: relative; display: flex; min-height: 320px; flex-direction: column; overflow: hidden; padding: 20px; background: #111; color: #fff; }
+      .project-card::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.5) 100%); }
+      .project-card::before { position: absolute; inset: -15%; content: ''; opacity: .9; }
+      .card-one::before { background: radial-gradient(circle at 25% 35%, #B8B8B8 0 3%, transparent 4%), radial-gradient(circle at 70% 23%, #666 0 8%, transparent 9%), radial-gradient(circle at 58% 70%, #222 0 17%, transparent 18%), radial-gradient(circle at 30% 74%, #999 0 9%, transparent 10%); }
+      .card-two::before { background: linear-gradient(110deg, transparent 0 35%, rgba(255, 255, 255, .43) 36% 44%, transparent 45%), radial-gradient(ellipse at 50% 45%, #BBB 0 23%, #161616 24% 40%, #080808 41%); filter: blur(5px); }
+      .card-three::before { background: repeating-linear-gradient(144deg, transparent 0 15px, rgba(223, 255, 0, .65) 16px 17px, transparent 18px 34px), radial-gradient(circle at 55% 50%, #566200, transparent 43%); }
+      .project-card > * { position: relative; z-index: 1; }
+      .pc-tag { font-size: 12px; font-weight: 800; letter-spacing: .05em; }
+      .pc-body { margin-top: auto; }
+      .pc-brand { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 2.7vw, 3rem); line-height: .88; letter-spacing: -.02em; text-transform: uppercase; }
+      .card-two .pc-brand { color: var(--acid); }
+      .card-three .pc-brand { color: var(--violet); }
+      .pc-project { display: block; margin-top: 10px; font-size: 13px; font-weight: 800; text-transform: uppercase; color: #EDEDED; }
+      .project-card p { margin: 8px 0 0; font-size: 13px; font-weight: 500; line-height: 1.45; color: #B8B8B8; }
+
+      .approach { display: grid; align-items: center; min-height: 440px; grid-template-columns: 34% 66%; padding: 52px 40px 52px 68px; background: var(--night); color: #fff; }
+      .approach-heading h2 { margin: 20px 0; font-size: clamp(2.6rem, 3.8vw, 4.2rem); }
+      .lime-link { color: var(--acid); }
+      .pulse-track { position: relative; padding-top: 54px; }
+      .pulse-line { position: absolute; top: 20px; left: 0; width: 100%; height: 44px; opacity: .5; }
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+      .steps li { position: relative; }
+      .steps li::before { content: ''; position: absolute; top: -34px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .12); }
+      .steps li:nth-child(2)::before { background: var(--violet); box-shadow: 0 0 0 5px rgba(169, 144, 248, .24); }
+      .steps li:nth-child(3)::before { background: var(--acid); box-shadow: 0 0 0 5px rgba(223, 255, 0, .24); }
+      .steps b { display: block; margin-bottom: 8px; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1; color: rgba(255, 255, 255, .38); }
+      .steps strong { display: block; font-size: 17px; text-transform: uppercase; letter-spacing: -.01em; }
+      .steps .step-desc { display: block; margin-top: 8px; font-size: 13px; line-height: 1.45; color: #9A9A9A; }
+
+      .trust { padding: 52px 40px 32px 68px; background: var(--acid); }
+      .trust h2 { margin: 20px 0 40px; font-size: clamp(2.4rem, 3.6vw, 4rem); }
+      .why-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0 0 48px; padding: 0; list-style: none; }
+      .why-list li { background: var(--night); color: #fff; border-top: 4px solid var(--violet); border-radius: 6px; padding: 30px 26px 32px; box-shadow: 0 22px 46px -28px rgba(17, 17, 17, .55); }
+      .why-list li:nth-child(2) { border-top-color: var(--acid); }
+      .why-list li:nth-child(3) { border-top-color: #fff; }
+      .why-list strong { display: block; margin: 0 0 14px; font-size: 20px; text-transform: uppercase; letter-spacing: -.01em; }
+      .why-list span { font-size: 15px; line-height: 1.55; color: #B6B6B6; }
+      .stack-strip { display: flex; align-items: center; gap: 26px; border-top: 1px solid rgba(17, 17, 17, .28); padding-top: 22px; }
+      .stack-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+      .stack-strip ul { display: flex; flex-wrap: wrap; align-items: center; gap: 30px; margin: 0; padding: 0; list-style: none; font-size: 19px; font-weight: 900; }
+
+      .blog { padding: 60px 68px 66px; background: var(--paper); border-bottom: 1px solid var(--line); }
+      .blog-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 30px; margin-bottom: 44px; }
+      .blog-head h2 { margin: 12px 0 0; font-size: clamp(2.4rem, 3.6vw, 4.2rem); }
+      .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+      .blog-card { display: flex; flex-direction: column; background: #FBFAF8; border: 1px solid rgba(17, 17, 17, .08); border-radius: 6px; overflow: hidden; box-shadow: 0 20px 44px -26px rgba(17, 17, 17, .4); transition: transform .25s ease, box-shadow .25s ease; }
+      .blog-card:hover { transform: translateY(-5px); box-shadow: 0 30px 56px -24px rgba(17, 17, 17, .5); }
+      .blog-cover { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background-size: cover; background-position: center; }
+      .blog-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .blog-cover-1 { background: radial-gradient(circle at 32% 34%, #A990F8 0%, #2c2648 55%, #111 100%); }
+      .blog-cover-2 { background: radial-gradient(circle at 68% 34%, #DFFF00 0%, #4a5200 46%, #111 100%); }
+      .blog-cover-3 { background: linear-gradient(128deg, #A990F8 0%, #17171f 50%, #DFFF00 132%); }
+      .blog-card-body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
+      .blog-tag { margin-bottom: 12px; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #7257D6; }
+      .blog-card h3 { margin: 0 0 10px; font-family: var(--sans); font-weight: 800; font-size: 19px; line-height: 1.22; letter-spacing: -.01em; text-transform: none; }
+      .blog-card p { flex: 1; margin: 0 0 20px; font-size: 14px; line-height: 1.5; color: #555; }
+      .blog-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+      .blog-meta time { color: #888; }
+      .blog-card:hover .blog-meta span { color: #7257D6; }
+
+      .contacts { display: grid; align-items: stretch; grid-template-columns: 62% 38%; background: var(--paper); }
+      .contact-copy { padding: 56px 40px 56px 68px; }
+      .contact-copy h2 { margin: 20px 0 26px; font-size: clamp(3rem, 4.7vw, 5.6rem); }
+      .contact-copy p { max-width: 460px; font-size: 17px; line-height: 1.55; }
+      .mail-cta { display: inline-flex; align-items: center; gap: 14px; margin-top: 34px; font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 2.8vw, 2.9rem); letter-spacing: -.02em; transition: color .2s ease; }
+      .mail-cta span { color: var(--violet); }
+      .mail-cta:hover { color: #7257D6; }
+      address { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 56px 40px; background: var(--night); color: #fff; font-size: 20px; font-style: normal; }
+      .addr-label { margin-top: 24px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #7A7A7A; }
+      .addr-label:first-child { margin-top: 0; }
+      address a { font-weight: 700; transition: color .2s ease; }
+      address a:hover { color: var(--acid); }
+      address p { margin: 0; line-height: 1.5; }
+      .socials { display: flex; gap: 18px; margin-top: 4px; font-size: 14px; }
+      .socials a { color: var(--acid); font-weight: 700; }
+      footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 32px 24px 60px; background: var(--night); color: #fff; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+      footer .brand { font-size: 14px; }
+      footer p { margin: 0; color: #AAA; }
+
+      .has-js .panel:not(.hero) { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+      .has-js .panel.is-visible { opacity: 1; transform: translateY(0); }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+      @media (max-width: 900px) {
+        .header { padding: 0 20px; height: 50px; gap: 16px; }
+        .header nav { display: none; }
+        .header-cta { margin-left: auto; padding: 8px 14px; font-size: 12px; }
+        .hero { height: auto; min-height: 0; max-height: none; grid-template-columns: 1fr; padding: 28px 20px; }
+        .hero-image-stage { margin: 0; height: auto; transform: none; }
+        .hero-image { position: relative; inset: auto; display: block; width: min(75vw, 420px); height: auto; margin: 24px auto; }
+        .stats { flex-wrap: wrap; gap: 20px; }
+        .stats-group { flex-wrap: wrap; gap: 20px; }
+        .services-block { padding: 30px 20px; }
+        .service-list { grid-template-columns: 1fr; }
+        .projects, .approach, .contacts { grid-template-columns: 1fr; }
+        .projects { gap: 25px; padding: 30px 20px; }
+        .project-grid { grid-template-columns: 1fr; }
+        .project-card { min-height: 240px; }
+        .approach { padding: 30px 20px; }
+        .pulse-track { margin-top: 28px; padding-top: 0; }
+        .pulse-line { display: none; }
+        .steps { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+        .steps li::before { display: none; }
+        .trust { padding: 30px 20px; }
+        .why-list { grid-template-columns: 1fr; gap: 22px; margin-bottom: 34px; }
+        .stack-strip { flex-direction: column; align-items: flex-start; gap: 14px; }
+        .stack-strip ul { gap: 20px; }
+        .blog { padding: 34px 20px 40px; }
+        .blog-grid { grid-template-columns: 1fr; gap: 22px; }
+        .contacts { grid-template-columns: 1fr; }
+        .contact-copy, address { padding: 30px 20px; }
+        footer { align-items: flex-start; flex-direction: column; padding: 24px 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержанию</a>
+
+    <header class="header" aria-label="Навигация по сайту">
+      <a class="brand" href="#home" aria-label="Пульс — на главную"><span class="brand-mark">≋</span>ПУЛЬС AI-АГЕНТСТВО</a>
+      <nav aria-label="Основная навигация">
+        <a href="#home">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#projects">Проекты</a>
+        <a href="#approach">Подход</a>
+        <a href="#blog">Журнал</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="header-cta" href="#contacts">Обсудить проект <span>↗</span></a>
+    </header>
+
+    <main id="main">
+      <section class="hero panel" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">AI · АВТОМАТИЗАЦИЯ · РОСТ <i></i></p>
+          <h1 id="hero-title">AI В ОСНОВЕ<br />ВАШЕГО<br /><em>РОСТА</em></h1>
+          <p class="intro">Сайты, автоматизация, AI-агенты и CRM — собираем цифровую инфраструктуру, которая ускоряет бизнес.</p>
+        </div>
+        <div class="hero-badge" aria-hidden="true">
+          <span class="hero-badge-star">✳</span>
+          <svg viewBox="0 0 100 100">
+            <path id="badge-path" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
+            <text font-size="9.5" font-weight="900" letter-spacing="1.8">
+              <textPath href="#badge-path">ИДЕИ · ДАННЫЕ · РЕЗУЛЬТАТ ·</textPath>
+            </text>
+          </svg>
+        </div>
+        <div class="hero-image-stage" aria-hidden="true">
+          <img class="hero-image" src="ChatGPT%20Image%2021%20%D0%B8%D1%8E%D0%BB%D1%8F%202026%20%D0%B3.%2C%2016_09_32.png" alt="Абстрактная 3D-форма в фирменных цветах агентства" />
+        </div>
+        <div class="stats">
+          <a class="showreel" href="#projects">
+            <span class="showreel-btn" aria-hidden="true">▶</span>
+            <span class="showreel-label"><b>Смотреть шоурил</b><em>2:45 мин</em></span>
+          </a>
+          <dl class="stats-group">
+            <div><dt>120+</dt><dd>проектов</dd></div>
+            <div><dt>6+</dt><dd>AI-направлений</dd></div>
+            <div><dt>3x</dt><dd>рост эффективности</dd></div>
+          </dl>
+          <div class="stats-dots" aria-hidden="true">•••</div>
+        </div>
+      </section>
+
+      <section class="services-block panel" id="services" aria-labelledby="services-title">
+        <div class="services-left">
+          <p class="eyebrow">УСЛУГИ</p>
+          <h2 id="services-title">ЧТО МЫ<br />ДЕЛАЕМ</h2>
+          <ul class="service-list">
+            <li><b>AI Websites</b><span>Корпоративные сайты, лендинги, промо, интернет-магазины.</span></li>
+            <li><b>AI Automation</b><span>Автоматизация процессов, интеграции, документооборот.</span></li>
+            <li><b>AI Agents</b><span>AI-менеджеры продаж, консультанты, поддержка, HR.</span></li>
+            <li><b>CRM & Integrations</b><span>Внедрение, настройка, личные кабинеты, дашборды.</span></li>
+            <li><b>Brand Identity</b><span>Фирменный стиль, UI, цифровая айдентика.</span></li>
+            <li><b>Creative Production</b><span>AI-графика, CGI, видео, презентации, контент.</span></li>
+          </ul>
+          <a class="text-link" href="#contacts">Все услуги <span>↗</span></a>
+        </div>
+      </section>
+
+      <section class="projects panel" id="projects" aria-labelledby="projects-title">
+        <div class="project-intro">
+          <p class="eyebrow">КЕЙСЫ</p>
+          <h2 id="projects-title">РЕШЕНИЯ,<br />КОТОРЫЕ<br />РАБОТАЮТ</h2>
+          <p>От AI-агентов до полной автоматизации бизнес-процессов.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card card-one">
+            <span class="pc-tag">AI · МЕДИА</span>
+            <div class="pc-body">
+              <strong class="pc-brand">ИВИ</strong>
+              <span class="pc-project">Fabula Nova</span>
+              <p>AI-генерация обложек для аудиосериалов — десятки вариантов за минуты.</p>
+            </div>
+          </article>
+          <article class="project-card card-two">
+            <span class="pc-tag">CRM · TRAVEL</span>
+            <div class="pc-body">
+              <strong class="pc-brand">Натуралист</strong>
+              <span class="pc-project">Трэвел — CRM-система</span>
+              <p>CRM под процессы турагентства: заявки, клиенты и сделки в одном окне.</p>
+            </div>
+          </article>
+          <article class="project-card card-three">
+            <span class="pc-tag">WEB</span>
+            <div class="pc-body">
+              <strong class="pc-brand">Iridis</strong>
+              <span class="pc-project">Корпоративный сайт</span>
+              <p>Сайт с фирменной айдентикой и AI-контентом под ключ.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="approach panel" id="approach" aria-labelledby="approach-title">
+        <div class="approach-heading">
+          <p class="eyebrow">НАШ ПОДХОД</p>
+          <h2 id="approach-title">ПРОЦЕСС,<br />КОТОРЫЙ ДАЁТ<br />РЕЗУЛЬТАТ</h2>
+          <a class="text-link lime-link" href="#contacts">Как мы работаем <span>↗</span></a>
+        </div>
+        <div class="pulse-track">
+          <svg class="pulse-line" viewBox="0 0 1200 44" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M0,22 H150 L165,22 L173,6 L182,38 L191,22 H450 L465,22 L473,6 L482,38 L491,22 H750 L765,22 L773,6 L782,38 L791,22 H1050 L1065,22 L1073,6 L1082,38 L1091,22 H1200" stroke="var(--acid)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+          </svg>
+          <ol class="steps">
+            <li><strong>Аудит</strong><span class="step-desc">Анализируем процессы, находим точки роста.</span></li>
+            <li><strong>Архитектура</strong><span class="step-desc">Проектируем систему и стек решений.</span></li>
+            <li><strong>Внедрение</strong><span class="step-desc">Разрабатываем, интегрируем, запускаем.</span></li>
+            <li><strong>Оптимизация</strong><span class="step-desc">Масштабируем и улучшаем.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="trust panel" id="why" aria-labelledby="trust-title">
+        <p class="eyebrow">ПОЧЕМУ ПУЛЬС</p>
+        <h2 id="trust-title">РАБОТАЕМ НА<br />ВАШ РЕЗУЛЬТАТ</h2>
+        <ul class="why-list">
+          <li>
+            <strong>Считаем в деньгах</strong>
+            <span>Каждый проект привязан к метрике бизнеса — заявки, время, выручка. Результат считаем деньгами.</span>
+          </li>
+          <li>
+            <strong>Внедряем до запуска</strong>
+            <span>Проектируем, разрабатываем, интегрируем и запускаем в бой — до рабочего результата.</span>
+          </li>
+          <li>
+            <strong>AI под ваш процесс</strong>
+            <span>Каждое решение собираем под то, как устроен именно ваш бизнес.</span>
+          </li>
+        </ul>
+        <div class="stack-strip">
+          <span class="stack-label">Работаем на стеке</span>
+          <ul aria-label="Технологии"><li>OpenAI</li><li>Make</li><li>n8n</li><li>Vercel</li><li>Figma</li><li>Bitrix24</li></ul>
+        </div>
+      </section>
+
+      <section class="blog panel" id="blog" aria-labelledby="blog-title">
+        <div class="blog-head">
+          <div class="blog-head-main">
+            <p class="eyebrow">ЖУРНАЛ</p>
+            <h2 id="blog-title">ЧТО МЫ ДУМАЕМ ПРО AI И БИЗНЕС</h2>
+          </div>
+          <a class="text-link" href="#blog">Все статьи <span>↗</span></a>
+        </div>
+        <div class="blog-grid">
+          <article class="blog-card">
+            <div class="blog-cover blog-cover-1"></div>
+            <div class="blog-card-body">
+              <span class="blog-tag">AI-АГЕНТЫ</span>
+              <h3>Как AI-менеджер закрывает лиды, пока вы спите</h3>
+              <p>Где AI-агент реально экономит ФОТ и приносит заявки, а где только мешает продажам.</p>
+              <div class="blog-meta"><time datetime="2026-07-12">12 июля 2026</time><span>Читать ↗</span></div>
+            </div>
+          </article>
+          <article class="blog-card">
+            <div class="blog-cover blog-cover-2"></div>
+            <div class="blog-card-body">
+              <span class="blog-tag">АВТОМАТИЗАЦИЯ</span>
+              <h3>5 процессов, которые бизнес зря делает руками</h3>
+              <p>Считаем, сколько часов в месяц забирает рутина — и что отдать машине.</p>
+              <div class="blog-meta"><time datetime="2026-06-28">28 июня 2026</time><span>Читать ↗</span></div>
+            </div>
+          </article>
+          <article class="blog-card">
+            <div class="blog-cover blog-cover-3"></div>
+            <div class="blog-card-body">
+              <span class="blog-tag">ВНЕДРЕНИЕ</span>
+              <h3>Почему пилот на AI проваливается за 3 месяца</h3>
+              <p>Разбираем частые ошибки внедрения и как довести проект до результата.</p>
+              <div class="blog-meta"><time datetime="2026-06-10">10 июня 2026</time><span>Читать ↗</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="contacts panel" id="contacts" aria-labelledby="contacts-title">
+        <div class="contact-copy">
+          <p class="eyebrow">ДАВАЙТЕ РАБОТАТЬ ВМЕСТЕ</p>
+          <h2 id="contacts-title">ГОТОВЫ К<br /><em>AI-ТРАНСФОРМАЦИИ?</em></h2>
+          <p>Расскажите о задачах вашего бизнеса — подберём AI-решение, которое даст результат.</p>
+          <a class="mail-cta" href="mailto:hello@pulseagency.ru">hello@pulseagency.ru <span>↗</span></a>
+        </div>
+        <address>
+          <span class="addr-label">Телефон</span>
+          <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+          <span class="addr-label">Офис</span>
+          <p>Москва, ул. Тверская, 12</p>
+          <span class="addr-label">Соцсети</span>
+          <div class="socials"><a href="#">Telegram</a><a href="#">VK</a><a href="#">Behance</a></div>
+        </address>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#home"><span class="brand-mark">≋</span>ПУЛЬС<br />AI-АГЕНТСТВО</a>
+      <p>© 2026 ПУЛЬС AI-АГЕНТСТВО. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</p>
+      <a href="#home">Наверх ↗</a>
+    </footer>
+
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('has-js');
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          }
+        }, { threshold: .08 });
+        document.querySelectorAll('.panel:not(.hero)').forEach((panel) => observer.observe(panel));
+      }
+    </script>
+  </body>
+</html>
