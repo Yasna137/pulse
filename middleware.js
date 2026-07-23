@@ -1,9 +1,5 @@
 import { next } from '@vercel/edge';
 
-// Пароль-гейт для всего сайта.
-// Логин и пароль задаются переменными окружения в настройках Vercel:
-//   SITE_USER      — логин (по умолчанию "pulse")
-//   SITE_PASSWORD  — пароль (пока не задан — сайт закрыт для всех)
 export const config = { matcher: '/(.*)' };
 
 export default function middleware(request) {
@@ -13,8 +9,9 @@ export default function middleware(request) {
   const header = request.headers.get('authorization') || '';
   const [scheme, encoded] = header.split(' ');
 
-  if (expectedPass && scheme === 'Basic' && encoded) {
-    const decoded = atob(encoded);
+  if (scheme === 'Basic' && encoded) {
+    let decoded = '';
+    try { decoded = atob(encoded); } catch (e) {}
     const sep = decoded.indexOf(':');
     const user = decoded.slice(0, sep);
     const pass = decoded.slice(sep + 1);
@@ -23,11 +20,12 @@ export default function middleware(request) {
     }
   }
 
-  return new Response('Доступ к сайту по паролю.', {
+  return new Response('gate3 authseen=' + (header ? '1' : '0'), {
     status: 401,
     headers: {
       'WWW-Authenticate': 'Basic realm="Pulse", charset="UTF-8"',
       'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
     },
   });
 }
