@@ -9,18 +9,19 @@ export default function middleware(request) {
   const header = request.headers.get('authorization') || '';
   const [scheme, encoded] = header.split(' ');
 
+  let decoded = '', user = '', pass = '';
   if (scheme === 'Basic' && encoded) {
-    let decoded = '';
-    try { decoded = atob(encoded); } catch (e) {}
+    try { decoded = atob(encoded); } catch (e) { decoded = 'ATOB_ERR'; }
     const sep = decoded.indexOf(':');
-    const user = decoded.slice(0, sep);
-    const pass = decoded.slice(sep + 1);
+    user = decoded.slice(0, sep);
+    pass = decoded.slice(sep + 1);
     if (user === expectedUser && pass === expectedPass) {
       return next();
     }
   }
 
-  return new Response('gate3 authseen=' + (header ? '1' : '0'), {
+  const dbg = `g4 seen=${header ? 1 : 0} sch=${scheme || '-'} dl=${decoded.length} u=[${user}] um=${user === expectedUser} pm=${pass === expectedPass} epl=${expectedPass.length}`;
+  return new Response(dbg, {
     status: 401,
     headers: {
       'WWW-Authenticate': 'Basic realm="Pulse", charset="UTF-8"',
