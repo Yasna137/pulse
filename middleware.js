@@ -8,7 +8,7 @@ export const config = { matcher: '/(.*)' };
 
 export default function middleware(request) {
   const expectedUser = process.env.SITE_USER || 'pulse';
-  const expectedPass = process.env.SITE_PASSWORD || '';
+  const expectedPass = process.env.SITE_PASSWORD || 'pulse2026';
 
   const header = request.headers.get('authorization') || '';
   const [scheme, encoded] = header.split(' ');
